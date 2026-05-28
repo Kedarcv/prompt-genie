@@ -1,0 +1,21 @@
+name: Prompt Genie
+
+entries:
+  - title: Prompt Genie
+    label: prompt-genie
+    short_description: |
+      Create, iterate, refine and test your LLM prompts with AI assistance.
+    long_description: |
+      Launch a Prompt Genie app to get AI-powered assistance in crafting LLM prompts. Apply leading prompting strategies to your prompts and learn by doing.
+    long_description_html: |
+      Launch a Prompt Genie app to get AI-powered assistance in crafting LLM prompts. Apply leading prompting strategies to your prompts and learn by doing.
+    image_path: "assets/image.png"
+    tags:
+      - NVIDIA
+      - OpenAI
+      - GenAI
+      - Prompts
+      - Python
+      - Prompt Engineering
+      - LLM
+    git_url: ""

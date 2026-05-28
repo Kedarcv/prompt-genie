@@ -1,0 +1,57 @@
+name: Prompt Genie
+description: "Prompt Genie is an application for creating, refining, and testing prompts."
+author: ""
+date: "2024-07-11"
+specification_version: 1.0
+prototype_version: 1.0
+
+environment_variables:
+  NVIDIA_API_KEY:
+    default: ""
+    description: "NVIDIA API Key (nvapi-...) for the NVIDIA NIM OpenAI-compatible endpoint. When set, Prompt Genie uses NVIDIA instead of OpenAI/Azure OpenAI."
+  NVIDIA_LLM_BASE_URL:
+    default: "https://integrate.api.nvidia.com/v1"
+    description: "Base URL for the NVIDIA NIM OpenAI-compatible endpoint."
+  OPENAI_API_KEY:
+    default: ""
+    description: "OpenAI API Key. Only required if NVIDIA_API_KEY is not set."
+  AZURE_OPENAI_ENDPOINT:
+    default: ""
+    description: "Azure hosted OpenAI endpoint URL - required if using Azure hosted OpenAI"
+  OPENAI_MODEL:
+    default: "meta/llama-3.1-70b-instruct"
+    description: "Which model to use as the LLM. For NVIDIA NIM, use e.g. 'meta/llama-3.1-70b-instruct' or 'meta/llama-3.3-70b-instruct'. For OpenAI, use e.g. 'gpt-3.5-turbo' or 'gpt-4o'."
+
+runtimes:
+  - editor: JupyterLab
+    kernel: Python 3.10
+    edition: Standard
+
+tasks:
+  - type: create_job
+    name: Build FE project
+    entity_label: refresh_project
+    script: tasks/refresh_project.py
+    arguments: None
+    cpu: 2
+    memory: 2
+    short_summary: Create job to allow refreshing the project from source and rebuilding the webapp.
+    environment:
+      TASK_TYPE: CREATE/RUN_JOB
+
+  - type: run_job
+    entity_label: refresh_project
+    short_summary: Run job to refresh the project from source and rebuild the webapp.
+
+  - type: start_application
+    name: Prompt Genie
+    subdomain: promptbrew
+    bypass_authentication: false
+    static_subdomain: false
+    script: tasks/init_prompt_brew.py
+    short_summary: Create and start the Prompt Genie service.
+    long_summary: Create and start the Prompt Genie service.
+    cpu: 2
+    memory: 1
+    environment_variables:
+      TASK_TYPE: START_APPLICATION
